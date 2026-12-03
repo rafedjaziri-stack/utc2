@@ -1,0 +1,92 @@
+/* Idea board. Colors live in the variables below: change them to restyle the app. */
+:root {
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #5d6470;
+  --line: #dcdad3;
+  --accent: #1f6f5c;
+  --accent-dark: #15523f;
+  --banner: #fff3c4;
+  --error: #a4262c;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+
+.banner {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: var(--banner);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  font-weight: 600;
+}
+
+.top, main { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.5rem 1rem;
+}
+.top h1 { margin: 0; font-size: 1.75rem; }
+.account { display: flex; gap: 0.75rem; align-items: center; color: var(--muted); }
+
+h2 { font-size: 1.15rem; margin: 1.5rem 0 0.75rem; }
+.intro { color: var(--muted); }
+.message:empty { display: none; }
+.message { color: var(--error); font-weight: 600; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+form.card h2 { margin-top: 0; }
+
+label { display: block; font-weight: 600; margin: 0.75rem 0 0.25rem; }
+input, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+textarea { resize: vertical; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+form button { margin-top: 1rem; }
+.buttons { display: flex; gap: 0.75rem; }
+button:hover { background: var(--accent-dark); }
+button.secondary { background: transparent; color: var(--accent); }
+button.secondary:hover { background: #e8f1ee; }
+
+:focus-visible { outline: 3px solid #e3a008; outline-offset: 2px; }
+
+.ideas { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; gap: 0.75rem; }
+.idea h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.idea-body { margin: 0 0 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.idea-footer { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.idea-meta { color: var(--muted); }
+.delete { padding: 0.25rem 0.75rem; font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background 0.15s; }
+}

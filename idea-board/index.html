@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Idea board</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="demo-banner" class="banner" hidden>Demo mode: data stays in this browser</p>
+
+  <header class="top">
+    <h1>Idea board</h1>
+    <div class="account">
+      <span id="user-name"></span>
+      <button id="sign-in-demo" type="button" hidden>Sign in (demo)</button>
+      <button id="sign-out" type="button" class="secondary" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="message" class="message" role="status"></p>
+
+    <section id="signed-out" hidden>
+      <p class="intro">Sign in to read the ideas and share your own.</p>
+      <form id="auth-form" class="card" hidden>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <div class="buttons">
+          <button id="sign-in" type="submit">Sign in</button>
+          <button id="sign-up" type="submit" class="secondary">Sign up</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="signed-in" hidden>
+      <form id="idea-form" class="card">
+        <h2>Share an idea</h2>
+        <label for="title">Title</label>
+        <input id="title" name="title" maxlength="80" required>
+        <label for="body">Idea</label>
+        <textarea id="body" name="body" rows="3" maxlength="500" required></textarea>
+        <button type="submit">Post idea</button>
+      </form>
+
+      <h2>All ideas</h2>
+      <p id="empty" class="intro" hidden>No ideas yet. Be the first.</p>
+      <ul id="ideas" class="ideas"></ul>
+    </section>
+  </main>
+
+  <template id="idea-template">
+    <li class="card idea">
+      <h3 class="idea-title"></h3>
+      <p class="idea-body"></p>
+      <div class="idea-footer">
+        <small class="idea-meta"></small>
+        <button type="button" class="delete secondary">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"
+    integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
