@@ -4,5 +4,5 @@
 // The publishable key (sb_publishable_...) is public by design. setup.sql protects the data.
 // NEVER paste a key starting with sb_secret_ here.
 
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_URL_HERE";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_URL = "https://gmzuxyiqqjcszgmzgqnf.supabase.co/rest/v1/";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_SXhXc8ZTN2NzgdQ7wg3YNg_ZUZO9bAb";
